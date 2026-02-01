@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta
+            name="description"
+            content="From Our Land to Your Table - Sustainable, Halal, Chemical-Free Farming. Ethical farm-to-table produce and agrotourism experiences."
+        />
+        <title>W Farming - Sustainable Halal Agriculture</title>
+        <link rel="icon" type="image/jpeg" href="logo.jpeg" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <!-- Navigation Bar -->
+        <nav class="navbar" id="navbar">
+            <div class="navbar-container">
+                <div class="logo">
+                    <span class="logo-text">W Farming</span>
+                </div>
+                <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="#home" class="nav-link">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#produce" class="nav-link">Produce</a></li>
+                    <li>
+                        <a href="#agrotourism" class="nav-link">Agrotourism</a>
+                    </li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#order" class="nav-link">Order</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">From Our Land to Your Table</h1>
+                <p class="hero-subtitle">
+                    Ethical, sustainable farming rooted in tradition. Halal
+                    certified. Chemical-free. Community-driven.
+                </p>
+                <div class="hero-ctas">
+                    <a href="#about" class="cta-primary">Our Story</a>
+                    <a href="#order" class="cta-secondary">Order Now</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Produce Section -->
+        <section class="produce" id="produce">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Produce</h2>
+                    <p class="section-subtitle">
+                        Carefully raised, responsibly harvested
+                    </p>
+                </div>
+
+                <div class="produce-grid">
+                    <!-- Haourer Fish Card -->
+                    <article class="produce-card" data-produce="fish">
+                        <div class="produce-image-container">
+                            <img
+                                src="https://images.unsplash.com/photo-1580959375944-abd7e991f971?w=600&h=400&fit=crop"
+                                alt="Fresh haourer fish from our ponds"
+                                class="produce-image"
+                            />
+                            <div class="produce-overlay">
+                                <span class="badge-halal">Halal Certified</span>
+                            </div>
+                        </div>
+                        <div class="produce-content">
+                            <h3 class="produce-title">Haourer Fish</h3>
+                            <p class="produce-description">
+                                Fresh, pristine haourer fish raised in clean,
+                                well-maintained ponds using natural feed. No
+                                antibiotics or chemicals—just pure, healthy
+                                protein for your family.
+                            </p>
+                            <ul class="produce-details">
+                                <li>
+                                    <strong>Farming Method:</strong>
+                                    Pond-raised, chemical-free
+                                </li>
+                                <li><strong>Harvest:</strong> Fresh daily</li>
+                                <li><strong>Certification:</strong> Halal</li>
+                            </ul>
+                            <a
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSc1h4W5p8w3K2qK6mK8p1l9o2j3k4m5n6o7p8q9r0s/viewform"
+                                class="produce-cta"
+                                target="_blank"
+                                >Order Fish</a
+                            >
+                        </div>
+                    </article>
+
+                    <!-- Deshi Murgi (Country Chicken) Card -->
+                    <article class="produce-card" data-produce="chicken">
+                        <div class="produce-image-container">
+                            <img
+                                src="https://images.unsplash.com/photo-1574448611582-a18d1b1aafff?w=600&h=400&fit=crop"
+                                alt="Free-range deshi murgi chickens"
+                                class="produce-image"
+                            />
+                            <div class="produce-overlay">
+                                <span class="badge-halal">Halal Certified</span>
+                            </div>
+                        </div>
+                        <div class="produce-content">
+                            <h3 class="produce-title">Deshi Murgi</h3>
+                            <p class="produce-description">
+                                Heritage breed chickens raised on open pasture
+                                with access to natural foraging. Lean, flavorful
+                                meat with superior nutrition compared to
+                                commercial poultry.
+                            </p>
+                            <ul class="produce-details">
+                                <li>
+                                    <strong>Farming Method:</strong> Free-range,
+                                    pasture-raised
+                                </li>
+                                <li>
+                                    <strong>Diet:</strong> Natural grains and
+                                    forage
+                                </li>
+                                <li><strong>Certification:</strong> Halal</li>
+                            </ul>
+                            <a
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSc1h4W5p8w3K2qK6mK8p1l9o2j3k4m5n6o7p8q9r0s/viewform"
+                                class="produce-cta"
+                                target="_blank"
+                                >Order Chicken</a
+                            >
+                        </div>
+                    </article>
+
+                    <!-- Halal Meat Card -->
+                    <article class="produce-card" data-produce="meat">
+                        <div class="produce-image-container">
+                            <img
+                                src="https://images.unsplash.com/photo-1604503468506-a8da22707fc9?w=600&h=400&fit=crop"
+                                alt="Premium halal certified beef"
+                                class="produce-image"
+                            />
+                            <div class="produce-overlay">
+                                <span class="badge-halal">Halal Certified</span>
+                            </div>
+                        </div>
+                        <div class="produce-content">
+                            <h3 class="produce-title">Halal Meat</h3>
+                            <p class="produce-description">
+                                Premium beef and mutton raised with care and
+                                respect. Every animal is processed according to
+                                strict halal protocols by trained professionals,
+                                ensuring the highest ethical and religious
+                                standards.
+                            </p>
+                            <ul class="produce-details">
+                                <li>
+                                    <strong>Farming Method:</strong> Grass-fed,
+                                    pasture-raised
+                                </li>
+                                <li>
+                                    <strong>Processing:</strong> Certified halal
+                                    protocols
+                                </li>
+                                <li>
+                                    <strong>Certification:</strong> Halal
+                                    certified
+                                </li>
+                            </ul>
+                            <a
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSc1h4W5p8w3K2qK6mK8p1l9o2j3k4m5n6o7p8q9r0s/viewform"
+                                class="produce-cta"
+                                target="_blank"
+                                >Order Meat</a
+                            >
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about" id="about">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Journey</h2>
+                    <p class="section-subtitle">
+                        Built on tradition, guided by values
+                    </p>
+                </div>
+
+                <div class="about-content">
+                    <div class="about-text-block">
+                        <h3>A Family Legacy</h3>
+                        <p>
+                            For generations, our family has cultivated the land
+                            with respect and care. What began as a small
+                            homestead has grown into a commitment to
+                            sustainable, ethical agriculture that honors both
+                            our heritage and the earth beneath our feet.
+                        </p>
+                        <p>
+                            Every seed we plant carries the values passed down
+                            through decades—stewardship, integrity, and a deep
+                            connection to the soil.
+                        </p>
+                    </div>
+
+                    <div class="about-text-block">
+                        <h3>Our Philosophy</h3>
+                        <p>
+                            <strong>Halal & Ethical:</strong> All our meat
+                            production follows strict halal protocols with
+                            compassionate animal care.
+                        </p>
+                        <p>
+                            <strong>Chemical-Free:</strong> We practice organic,
+                            regenerative agriculture without synthetic
+                            pesticides or harmful additives.
+                        </p>
+                        <p>
+                            <strong>Sustainable:</strong> Crop rotation, soil
+                            conservation, and biodiversity preservation ensure
+                            prosperity for future generations.
+                        </p>
+                    </div>
+
+                    <div class="about-text-block">
+                        <h3>Our Community</h3>
+                        <p>
+                            We believe farming is more than production—it's
+                            about building relationships with our customers,
+                            celebrating seasonal harvests, and sharing the joy
+                            of real food grown with intention.
+                        </p>
+                        <p>
+                            Through agrotourism experiences and transparent
+                            practices, we invite you to witness where your food
+                            comes from and be part of our agricultural story.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Agrotourism Section -->
+        <section class="agrotourism" id="agrotourism">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Farm Experiences</h2>
+                    <p class="section-subtitle">
+                        Connect with nature, learn our story
+                    </p>
+                </div>
+
+                <div class="agrotourism-grid">
+                    <!-- Educational Farm Tour -->
+                    <article class="experience-card">
+                        <div class="experience-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1625246333195-78d9c38ad576?w=600&h=400&fit=crop"
+                                alt="Educational farm tour experience"
+                            />
+                        </div>
+                        <div class="experience-content">
+                            <h3>Educational Farm Tour</h3>
+                            <p>
+                                Discover how sustainable farming works. Walk
+                                through our fields, meet the animals, and learn
+                                about organic practices, seasonal cycles, and
+                                the farm-to-table journey. Perfect for families
+                                and schools.
+                            </p>
+                            <ul class="experience-highlights">
+                                <li>✓ Farm walkthrough</li>
+                                <li>✓ Animal interactions</li>
+                                <li>✓ Harvest activities</li>
+                                <li>✓ Refreshments included</li>
+                            </ul>
+                            <p class="experience-duration">
+                                <strong>Duration:</strong> 2-3 hours
+                            </p>
+                            <a
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSc1h4W5p8w3K2qK6mK8p1l9o2j3k4m5n6o7p8q9r0s/viewform"
+                                class="experience-cta"
+                                target="_blank"
+                                >Book a Tour</a
+                            >
+                        </div>
+                    </article>
+
+                    <!-- Seasonal Harvest Experience -->
+                    <article class="experience-card">
+                        <div class="experience-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1488459716781-6918f33427a1?w=600&h=400&fit=crop"
+                                alt="Seasonal harvest experience"
+                            />
+                        </div>
+                        <div class="experience-content">
+                            <h3>Harvest Experience</h3>
+                            <p>
+                                Join us during peak harvest season and
+                                experience the joy of picking fresh produce
+                                straight from the field. This hands-on
+                                experience connects you to the rhythm of nature
+                                and the effort behind every harvest.
+                            </p>
+                            <ul class="experience-highlights">
+                                <li>✓ Pick your own produce</li>
+                                <li>✓ Learn harvesting techniques</li>
+                                <li>✓ Take home fresh picks</li>
+                                <li>✓ Traditional farm lunch</li>
+                            </ul>
+                            <p class="experience-duration">
+                                <strong>Duration:</strong> 3-4 hours (seasonal)
+                            </p>
+                            <a
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSc1h4W5p8w3K2qK6mK8p1l9o2j3k4m5n6o7p8q9r0s/viewform"
+                                class="experience-cta"
+                                target="_blank"
+                                >Book Now</a
+                            >
+                        </div>
+                    </article>
+
+                    <!-- Family Day Experience -->
+                    <article class="experience-card">
+                        <div class="experience-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1552053831-71594a27c62d?w=600&h=400&fit=crop"
+                                alt="Family farm day experience"
+                            />
+                        </div>
+                        <div class="experience-content">
+                            <h3>Family Farm Day</h3>
+                            <p>
+                                Bring your family for a memorable day in the
+                                countryside. Enjoy activities for all ages, from
+                                animal care to cooking workshops, celebrating
+                                the joys of farm life together under the open
+                                sky.
+                            </p>
+                            <ul class="experience-highlights">
+                                <li>✓ Games and activities</li>
+                                <li>✓ Cooking workshop</li>
+                                <li>✓ Animal care</li>
+                                <li>✓ Farm picnic</li>
+                            </ul>
+                            <p class="experience-duration">
+                                <strong>Duration:</strong> Full day (sunrise to
+                                sunset)
+                            </p>
+                            <a
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSc1h4W5p8w3K2qK6mK8p1l9o2j3k4m5n6o7p8q9r0s/viewform"
+                                class="experience-cta"
+                                target="_blank"
+                                >Book Today</a
+                            >
+                        </div>
+                    </article>
+
+                    <!-- Wellness Retreat -->
+                    <article class="experience-card">
+                        <div class="experience-image">
+                            <img
+                                src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=600&h=400&fit=crop"
+                                alt="Wellness retreat at the farm"
+                            />
+                        </div>
+                        <div class="experience-content">
+                            <h3>Wellness Retreat</h3>
+                            <p>
+                                Reconnect with nature and yourself in our
+                                peaceful farm setting. Combine meditation, yoga,
+                                and farm work with organic meals prepared from
+                                our fresh produce. A sanctuary for mind, body,
+                                and spirit.
+                            </p>
+                            <ul class="experience-highlights">
+                                <li>✓ Yoga and meditation</li>
+                                <li>✓ Nature walks</li>
+                                <li>✓ Organic meals</li>
+                                <li>✓ Quiet reflection spaces</li>
+                            </ul>
+                            <p class="experience-duration">
+                                <strong>Duration:</strong> Weekend or multi-day
+                                packages
+                            </p>
+                            <a
+                                href="https://docs.google.com/forms/d/e/1FAIpQLSc1h4W5p8w3K2qK6mK8p1l9o2j3k4m5n6o7p8q9r0s/viewform"
+                                class="experience-cta"
+                                target="_blank"
+                                >Reserve Spot</a
+                            >
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery" id="gallery">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Our Story in Images</h2>
+                    <p class="section-subtitle">
+                        A visual journey through Heritage Farm
+                    </p>
+                </div>
+
+                <div class="gallery-grid">
+                    <!-- Gallery items -->
+                    <div class="gallery-item" data-image="1">
+                        <img
+                            src="https://images.unsplash.com/photo-1625246333195-78d9c38ad576?w=400&h=400&fit=crop"
+                            alt="Farm landscape at sunrise"
+                        />
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption"
+                                >Dawn at Heritage Farm</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-image="2">
+                        <img
+                            src="https://images.unsplash.com/photo-1461023058943-07fcbe16d735?w=400&h=400&fit=crop"
+                            alt="Cattle grazing in fields"
+                        />
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption"
+                                >Pasture-Raised Cattle</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-image="3">
+                        <img
+                            src="https://images.unsplash.com/photo-1500382017468-7049fae79d69?w=400&h=400&fit=crop"
+                            alt="Harvested fresh vegetables"
+                        />
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption"
+                                >Fresh from the Field</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-image="4">
+                        <img
+                            src="https://images.unsplash.com/photo-1488459716781-6918f33427a1?w=400&h=400&fit=crop"
+                            alt="Harvest season crops"
+                        />
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption"
+                                >Harvest Season Bounty</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-image="5">
+                        <img
+                            src="https://images.unsplash.com/photo-1574448611582-a18d1b1aafff?w=400&h=400&fit=crop"
+                            alt="Free-range chickens"
+                        />
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption"
+                                >Heritage Breed Poultry</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-image="6">
+                        <img
+                            src="https://images.unsplash.com/photo-1552053831-71594a27c62d?w=400&h=400&fit=crop"
+                            alt="Farmer working in the field"
+                        />
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption"
+                                >Hands in the Soil</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-image="7">
+                        <img
+                            src="https://images.unsplash.com/photo-1625246333195-78d9c38ad576?w=400&h=400&fit=crop"
+                            alt="Sustainable farming practices"
+                        />
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption"
+                                >Sustainable Methods</span
+                            >
+                        </div>
+                    </div>
+
+                    <div class="gallery-item" data-image="8">
+                        <img
+                            src="https://images.unsplash.com/photo-1559027615-cd2628902d4a?w=400&h=400&fit=crop"
+                            alt="Farm to table preparation"
+                        />
+                        <div class="gallery-overlay">
+                            <span class="gallery-caption">Farm to Table</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Lightbox Modal -->
+            <div class="lightbox" id="lightbox">
+                <button class="lightbox-close" id="lightboxClose">
+                    &times;
+                </button>
+                <img
+                    class="lightbox-image"
+                    id="lightboxImage"
+                    src=""
+                    alt="Full-size gallery image"
+                />
+                <div class="lightbox-nav">
+                    <button class="lightbox-prev" id="lightboxPrev">
+                        &#10094;
+                    </button>
+                    <button class="lightbox-next" id="lightboxNext">
+                        &#10095;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Section - Bento Grid -->
+        <section class="order" id="order">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Place Your Order</h2>
+                    <p class="section-subtitle">
+                        Fresh, sustainable produce at your fingertips
+                    </p>
+                </div>
+
+                <div class="bento-grid">
+                    <!-- Featured Card - Large -->
+                    <a href="order-fish.html" class="bento-card bento-featured">
+                        <div class="bento-content">
+                            <div class="bento-icon">🐟</div>
+                            <h3>Fresh Fish</h3>
+                            <p>
+                                Sustainably sourced from our natural ponds.
+                                Tilapia, Catfish, Patin & more.
+                            </p>
+                            <span class="bento-action">Order Now →</span>
+                        </div>
+                    </a>
+
+                    <!-- Card 2 -->
+                    <a
+                        href="order-chicken.html"
+                        class="bento-card bento-card-1"
+                    >
+                        <div class="bento-content">
+                            <div class="bento-icon">🐔</div>
+                            <h3>Free-Range Chicken</h3>
+                            <p>Humanely raised, antibiotic-free</p>
+                            <span class="bento-action">Order Now →</span>
+                        </div>
+                    </a>
+
+                    <!-- Card 3 -->
+                    <a href="order-meat.html" class="bento-card bento-card-2">
+                        <div class="bento-content">
+                            <div class="bento-icon">🥩</div>
+                            <h3>Halal Meat</h3>
+                            <p>Grass-fed beef, goat & lamb</p>
+                            <span class="bento-action">Order Now →</span>
+                        </div>
+                    </a>
+
+                    <!-- Featured Card - Bottom -->
+                    <a
+                        href="book-visit.html"
+                        class="bento-card bento-featured-2"
+                    >
+                        <div class="bento-content">
+                            <div class="bento-icon">🌾</div>
+                            <h3>Experience Farm Life</h3>
+                            <p>
+                                Book an agrotourism experience and see where
+                                your food comes from
+                            </p>
+                            <span class="bento-action">Book Visit →</span>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="order-description">
+                    <p>
+                        We believe in direct relationships with our customers.
+                        All orders are handled through simple online forms that
+                        connect you directly with our team. We'll confirm
+                        availability, arrange delivery timing, and answer any
+                        questions about our products.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact" id="contact">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Get in Touch</h2>
+                    <p class="section-subtitle">We'd love to hear from you • Fast Response Guaranteed</p>
+                </div>
+
+                <div class="contact-wrapper">
+                    <div class="contact-grid">
+                        <div class="contact-card contact-phone-card">
+                            <div class="contact-icon">📱</div>
+                            <h3>Call Us</h3>
+                            <p>
+                                <a href="tel:+1234567890" class="contact-link">
+                                    +1 (234) 567-890
+                                </a>
+                            </p>
+                            <p class="contact-subtitle">
+                                Mon–Fri, 9 AM – 5 PM
+                            </p>
+                        </div>
+
+                        <div class="contact-card contact-whatsapp-card">
+                            <div class="contact-icon">💬</div>
+                            <h3>WhatsApp</h3>
+                            <p>
+                                <a
+                                    href="https://wa.me/1234567890"
+                                    class="contact-link"
+                                    target="_blank"
+                                    >Start Chat</a
+                                >
+                            </p>
+                            <p class="contact-subtitle">Instant replies for orders</p>
+                        </div>
+
+                        <div class="contact-card contact-location-card">
+                            <div class="contact-icon">📍</div>
+                            <h3>Visit Us</h3>
+                            <p class="location-text">
+                                Heritage Farm<br />
+                                <span class="location-detail">Rural District, State 12345</span>
+                            </p>
+                            <p class="contact-subtitle">Tours by appointment</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-form-wrapper">
+                        <div class="contact-form-container">
+                            <div class="form-header">
+                                <h3>Send us a Message</h3>
+                                <p>We'll get back to you within 24 hours</p>
+                            </div>
+                            <form id="contactForm" action="https://formsubmit.co/connectwfarming@gmail.com" method="POST" class="contact-form">
+                                <input type="hidden" name="_subject" value="New message from W Farming website">
+                                <input type="hidden" name="_captcha" value="false">
+                                <input type="hidden" name="_next" value="https://example.com/thank-you.html">
+
+                                <div class="form-group">
+                                    <label for="cf-name">Full Name</label>
+                                    <input id="cf-name" name="name" type="text" placeholder="John Doe" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cf-email">Email Address</label>
+                                    <input id="cf-email" name="email" type="email" placeholder="you@example.com" required>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="cf-message">Your Message</label>
+                                    <textarea id="cf-message" name="message" rows="5" placeholder="Tell us about your inquiry..." required></textarea>
+                                </div>
+
+                                <button type="submit" class="contact-submit">Send Message</button>
+
+                                <p class="contact-alternative">
+                                    Or email directly: <a href="mailto:connectwfarming@gmail.com">connectwfarming@gmail.com</a>
+                                </p>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="trust-section">
+                    <div class="trust-header">
+                        <h3>Why Trust W Farming</h3>
+                    </div>
+                    <div class="trust-indicators">
+                        <div class="trust-badge">
+                            <span class="badge-icon">🕌</span>
+                            <div class="badge-content">
+                                <span class="badge-text">Halal Certified</span>
+                                <span class="badge-detail">Islamic authority approved</span>
+                            </div>
+                        </div>
+                        <div class="trust-badge">
+                            <span class="badge-icon">🌿</span>
+                            <div class="badge-content">
+                                <span class="badge-text">Organic Certified</span>
+                                <span class="badge-detail">Chemical-free farming</span>
+                            </div>
+                        </div>
+                        <div class="trust-badge">
+                            <span class="badge-icon">🏡</span>
+                            <div class="badge-content">
+                                <span class="badge-text">Local Farm</span>
+                                <span class="badge-detail">Community-focused</span>
+                            </div>
+                        </div>
+                        <div class="trust-badge">
+                            <span class="badge-icon">♻️</span>
+                            <div class="badge-content">
+                                <span class="badge-text">Sustainable Practices</span>
+                                <span class="badge-detail">Environmental stewardship</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-cta">
+                    <h3>Ready to experience farm-fresh goodness?</h3>
+                    <a href="#order" class="footer-cta-btn">Start Your Order</a>
+                </div>
+
+                <div class="footer-content">
+                    <div class="footer-section footer-about">
+                        <div class="footer-logo">🌾</div>
+                        <h4>W Farming</h4>
+                        <p>
+                            Rooted in tradition. Committed to sustainability.
+                            Dedicated to nourishing your family with the finest
+                            farm-fresh products.
+                        </p>
+                        <div class="footer-quick-contact">
+                            <a href="tel:+1234567890" class="footer-contact-btn">📱 Call</a>
+                            <a href="https://wa.me/1234567890" target="_blank" class="footer-contact-btn">💬 WhatsApp</a>
+                        </div>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4>Quick Links</h4>
+                        <ul class="footer-links">
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About Us</a></li>
+                            <li><a href="#produce">Our Produce</a></li>
+                            <li><a href="#agrotourism">Farm Visits</a></li>
+                            <li><a href="#gallery">Gallery</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4>Our Products</h4>
+                        <ul class="footer-links">
+                            <li><a href="#produce">Fresh Fish</a></li>
+                            <li><a href="#produce">Free-Range Chicken</a></li>
+                            <li><a href="#produce">Halal Meat</a></li>
+                            <li><a href="#agrotourism">Farm Experiences</a></li>
+                            <li><a href="#agrotourism">Wellness Retreats</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-section">
+                        <h4>Follow Our Journey</h4>
+                        <div class="social-links">
+                            <a href="https://facebook.com" class="social-link" title="Facebook" target="_blank">
+                                <i class="fab fa-facebook-f"></i>
+                            </a>
+                            <a href="https://instagram.com" class="social-link" title="Instagram" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://youtube.com" class="social-link" title="YouTube" target="_blank">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                            <a href="https://twitter.com" class="social-link" title="X" target="_blank">
+                                <i class="fab fa-x-twitter"></i>
+                            </a>
+                        </div>
+                        <p class="footer-social-text">
+                            Stay updated with farm news & seasonal offers
+                        </p>
+                    </div>
+                </div>
+
+                <div class="footer-divider"></div>
+
+                <div class="footer-bottom">
+                    <div class="footer-legal">
+                        <p>
+                            &copy; 2026 W Farming. All rights reserved. | 
+                            <a href="#">Privacy Policy</a> | 
+                            <a href="#">Terms & Conditions</a>
+                        </p>
+                    </div>
+                    <div class="footer-badges">
+                        <span class="badge-small">✓ Halal</span>
+                        <span class="badge-small">✓ Organic</span>
+                        <span class="badge-small">✓ Local</span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
+        <script src="script.js"></script>
+    </body>
+</html>

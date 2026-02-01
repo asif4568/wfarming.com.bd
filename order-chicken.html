@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order free-range chicken from W Farming. Halal certified, humanely raised, chemical-free poultry delivered fresh to your doorstep.">
+    <title>Order Free-Range Chicken - W Farming</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific styles */
+        .order-page {
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .order-hero {
+            background: linear-gradient(135deg, var(--color-overlay-dark) 0%, var(--color-overlay) 100%),
+                        url('https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?w=1920&q=80') center/cover no-repeat;
+            padding: var(--spacing-3xl) 0;
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .order-hero h1 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .order-hero p {
+            font-size: var(--font-size-lg);
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .order-hero .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .order-content {
+            padding: var(--spacing-3xl) 0;
+            background: var(--color-light);
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-2xl);
+            align-items: start;
+        }
+
+        .product-details {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-details h2 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-2xl);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .product-list {
+            list-style: none;
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .product-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .product-list li:last-child {
+            border-bottom: none;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .product-name span {
+            display: block;
+            font-weight: 400;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+            margin-top: var(--spacing-xs);
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--color-accent-dark);
+            font-size: var(--font-size-lg);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .info-card {
+            background: var(--color-light);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .info-card-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .info-card h4 {
+            font-size: var(--font-size-sm);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .info-card p {
+            font-size: var(--font-size-xs);
+            color: var(--color-text-light);
+        }
+
+        .order-form-section {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .order-form-section h2 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-2xl);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .order-form-section > p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xl);
+            line-height: 1.8;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+            transition: border-color var(--transition-fast);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .whatsapp-option {
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        .whatsapp-option p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: #25D366;
+            color: var(--color-white);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-base);
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.9;
+            transition: opacity var(--transition-fast);
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .highlight-box h4 {
+            font-size: var(--font-size-base);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .highlight-box p {
+            font-size: var(--font-size-sm);
+            opacity: 0.9;
+        }
+
+        @media (max-width: 768px) {
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .order-hero h1 {
+                font-size: var(--font-size-3xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <span class="logo-text">W Farming</span>
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#produce" class="nav-link">Produce</a></li>
+                <li><a href="index.html#agrotourism" class="nav-link">Agrotourism</a></li>
+                <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="index.html#order" class="nav-link">Order</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="order-page">
+        <!-- Hero Section -->
+        <section class="order-hero">
+            <div class="container">
+                <a href="index.html#order" class="back-link">← Back to All Products</a>
+                <span class="badge">🐔 Free-Range & Organic</span>
+                <h1>Order Free-Range Chicken</h1>
+                <p>Humanely raised on open pastures, fed with natural grains. Halal certified and antibiotic-free poultry for your family.</p>
+            </div>
+        </section>
+
+        <!-- Order Content -->
+        <section class="order-content">
+            <div class="container">
+                <div class="order-grid">
+                    <!-- Product Details -->
+                    <div class="product-details">
+                        <h2>Available Chicken Products</h2>
+                        <ul class="product-list">
+                            <li>
+                                <div class="product-name">
+                                    Whole Kampung Chicken
+                                    <span>Traditional free-range (1.2kg - 1.5kg)</span>
+                                </div>
+                                <div class="product-price">RM 28/bird</div>
+                            </li>
+                            <li>
+                                <div class="product-name">
+                                    Whole Broiler Chicken
+                                    <span>Farm-raised, cleaned (1.5kg - 2kg)</span>
+                                </div>
+                                <div class="product-price">RM 22/bird</div>
+                            </li>
+                            <li>
+                                <div class="product-name">
+                                    Chicken Breast
+                                    <span>Boneless, skinless (per kg)</span>
+                                </div>
+                                <div class="product-price">RM 32/kg</div>
+                            </li>
+                            <li>
+                                <div class="product-name">
+                                    Chicken Thigh
+                                    <span>Bone-in or boneless (per kg)</span>
+                                </div>
+                                <div class="product-price">RM 26/kg</div>
+                            </li>
+                            <li>
+                                <div class="product-name">
+                                    Chicken Wings
+                                    <span>Whole wings (per kg)</span>
+                                </div>
+                                <div class="product-price">RM 24/kg</div>
+                            </li>
+                            <li>
+                                <div class="product-name">
+                                    Chicken Drumsticks
+                                    <span>Family pack (per kg)</span>
+                                </div>
+                                <div class="product-price">RM 22/kg</div>
+                            </li>
+                            <li>
+                                <div class="product-name">
+                                    Fresh Eggs (Kampung)
+                                    <span>Free-range eggs (per tray of 30)</span>
+                                </div>
+                                <div class="product-price">RM 18/tray</div>
+                            </li>
+                        </ul>
+
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="info-card-icon">✓</div>
+                                <h4>Halal Certified</h4>
+                                <p>Slaughtered according to Islamic guidelines</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-icon">🌿</div>
+                                <h4>Antibiotic-Free</h4>
+                                <p>No hormones or antibiotics ever</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-icon">🏃</div>
+                                <h4>Free-Range</h4>
+                                <p>Chickens roam freely on pastures</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-icon">📦</div>
+                                <h4>Weekly Batches</h4>
+                                <p>Order by Wednesday, deliver Saturday</p>
+                            </div>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4>🌟 Why Choose Our Chicken?</h4>
+                            <p>Our chickens are raised in stress-free environments with access to outdoor pastures. They're fed a natural diet of grains and greens, resulting in meat that's more flavorful and nutritious than conventional poultry.</p>
+                        </div>
+                    </div>
+
+                    <!-- Order Form -->
+                    <div class="order-form-section">
+                        <h2>Place Your Order</h2>
+                        <p>Fill out the form below and we'll confirm your order via WhatsApp or phone call within 2 hours.</p>
+
+                        <form action="https://formsubmit.co/connectwfarming@gmail.com" method="POST">
+                            <input type="hidden" name="_subject" value="New Chicken Order - W Farming">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_next" value="thank-you.html">
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Full Name *</label>
+                                    <input type="text" id="name" name="name" required placeholder="Your full name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="e.g., 012-345 6789">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="chicken-type">Product Type *</label>
+                                <select id="chicken-type" name="chicken_type" required>
+                                    <option value="">Select product type</option>
+                                    <option value="whole-kampung">Whole Kampung Chicken - RM 28/bird</option>
+                                    <option value="whole-broiler">Whole Broiler Chicken - RM 22/bird</option>
+                                    <option value="breast">Chicken Breast - RM 32/kg</option>
+                                    <option value="thigh">Chicken Thigh - RM 26/kg</option>
+                                    <option value="wings">Chicken Wings - RM 24/kg</option>
+                                    <option value="drumsticks">Chicken Drumsticks - RM 22/kg</option>
+                                    <option value="eggs">Fresh Kampung Eggs - RM 18/tray</option>
+                                    <option value="mixed">Mixed Selection</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="quantity">Quantity *</label>
+                                    <input type="text" id="quantity" name="quantity" required placeholder="e.g., 2 birds or 3kg">
+                                </div>
+                                <div class="form-group">
+                                    <label for="delivery-date">Preferred Delivery Date *</label>
+                                    <input type="date" id="delivery-date" name="delivery_date" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="cut-preference">Cut Preference</label>
+                                <select id="cut-preference" name="cut_preference">
+                                    <option value="whole">Whole (not cut)</option>
+                                    <option value="halved">Halved (2 pieces)</option>
+                                    <option value="quartered">Quartered (4 pieces)</option>
+                                    <option value="8-pieces">8 Pieces</option>
+                                    <option value="custom">Custom (specify in notes)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Delivery Address *</label>
+                                <textarea id="address" name="address" required placeholder="Full delivery address including postcode"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Special Requests</label>
+                                <textarea id="notes" name="notes" placeholder="Any special requests? (e.g., extra cleaning, specific cuts, marination)"></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-btn">Submit Order</button>
+                        </form>
+
+                        <div class="whatsapp-option">
+                            <p>Prefer to order via WhatsApp?</p>
+                            <a href="https://wa.me/60123456789?text=Hi!%20I%20would%20like%20to%20order%20free-range%20chicken%20from%20W%20Farming." class="whatsapp-btn" target="_blank">
+                                💬 Order via WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-cta">
+                <h3>Ready to experience farm-fresh goodness?</h3>
+                <a href="index.html#order" class="footer-cta-btn">Back to Home</a>
+            </div>
+
+            <div class="footer-content">
+                <div class="footer-section footer-about">
+                    <div class="footer-logo">🌾</div>
+                    <h4>W Farming</h4>
+                    <p>
+                        From Our Land to Your Table — Sustainable, halal, and always fresh. Three generations of farming excellence.
+                    </p>
+                    <div class="footer-quick-contact">
+                        <a href="tel:+1234567890" class="footer-contact-btn">📱 Call</a>
+                        <a href="https://wa.me/60123456789?text=Hi!%20I%20would%20like%20to%20order%20from%20W%20Farming." target="_blank" class="footer-contact-btn">💬 WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">Our Story</a></li>
+                        <li><a href="index.html#produce">Fresh Produce</a></li>
+                        <li><a href="index.html#agrotourism">Farm Visits</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="order-fish.html">Fresh Fish</a></li>
+                        <li><a href="order-chicken.html">Free-Range Chicken</a></li>
+                        <li><a href="order-meat.html">Halal Meat</a></li>
+                        <li><a href="book-visit.html">Farm Experiences</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Our Journey</h4>
+                    <div class="social-links">
+                        <a href="https://facebook.com" class="social-link" title="Facebook" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" class="social-link" title="Instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com" class="social-link" title="YouTube" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://twitter.com" class="social-link" title="X" target="_blank">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                    </div>
+                    <p class="footer-social-text">
+                        Stay updated with farm news & seasonal offers
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>
+                        &copy; 2025 W Farming. All rights reserved. | 
+                        <a href="#">Privacy Policy</a> | 
+                        <a href="#">Terms & Conditions</a>
+                    </p>
+                </div>
+                <div class="footer-badges">
+                    <span class="badge-small">✓ Halal</span>
+                    <span class="badge-small">✓ Organic</span>
+                    <span class="badge-small">✓ Local</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Set minimum date to today for delivery date picker
+        document.getElementById('delivery-date').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>

@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order halal meat from W Farming. Grass-fed beef, goat, and lamb. Ethically raised, chemical-free, delivered fresh to your doorstep.">
+    <title>Order Halal Meat - W Farming</title>
+    <link rel="icon" type="image/jpeg" href="logo.jpeg">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Page-specific styles */
+        .order-page {
+            min-height: 100vh;
+            padding-top: 100px;
+        }
+
+        .order-hero {
+            background: linear-gradient(135deg, var(--color-overlay-dark) 0%, var(--color-overlay) 100%),
+                        url('https://images.unsplash.com/photo-1551028150-64b9f398f678?w=1920&q=80') center/cover no-repeat;
+            padding: var(--spacing-3xl) 0;
+            text-align: center;
+            color: var(--color-white);
+        }
+
+        .order-hero h1 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--spacing-md);
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .order-hero p {
+            font-size: var(--font-size-lg);
+            opacity: 0.95;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .order-hero .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--radius-full);
+            font-size: var(--font-size-sm);
+            font-weight: 600;
+            margin-bottom: var(--spacing-lg);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .order-content {
+            padding: var(--spacing-3xl) 0;
+            background: var(--color-light);
+        }
+
+        .order-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-2xl);
+            align-items: start;
+        }
+
+        .product-details {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .product-details h2 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-2xl);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .product-category {
+            margin-bottom: var(--spacing-xl);
+        }
+
+        .product-category h3 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-lg);
+            color: var(--color-accent-dark);
+            margin-bottom: var(--spacing-md);
+            padding-bottom: var(--spacing-sm);
+            border-bottom: 2px solid var(--color-accent-light);
+        }
+
+        .product-list {
+            list-style: none;
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .product-list li {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: var(--spacing-md) 0;
+            border-bottom: 1px solid var(--color-border);
+        }
+
+        .product-list li:last-child {
+            border-bottom: none;
+        }
+
+        .product-name {
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .product-name span {
+            display: block;
+            font-weight: 400;
+            font-size: var(--font-size-sm);
+            color: var(--color-text-light);
+            margin-top: var(--spacing-xs);
+        }
+
+        .product-price {
+            font-weight: 700;
+            color: var(--color-accent-dark);
+            font-size: var(--font-size-lg);
+        }
+
+        .info-cards {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+            margin-top: var(--spacing-xl);
+        }
+
+        .info-card {
+            background: var(--color-light);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            text-align: center;
+        }
+
+        .info-card-icon {
+            font-size: 2rem;
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .info-card h4 {
+            font-size: var(--font-size-sm);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-xs);
+        }
+
+        .info-card p {
+            font-size: var(--font-size-xs);
+            color: var(--color-text-light);
+        }
+
+        .order-form-section {
+            background: var(--color-white);
+            border-radius: var(--radius-xl);
+            padding: var(--spacing-2xl);
+            box-shadow: var(--shadow-md);
+        }
+
+        .order-form-section h2 {
+            font-family: var(--font-primary);
+            font-size: var(--font-size-2xl);
+            color: var(--color-primary);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .order-form-section > p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-xl);
+            line-height: 1.8;
+        }
+
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: var(--spacing-xs);
+            color: var(--color-text);
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+            transition: border-color var(--transition-fast);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: var(--spacing-md);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: linear-gradient(135deg, var(--color-accent), var(--color-accent-dark));
+            color: var(--color-white);
+            border: none;
+            border-radius: var(--radius-lg);
+            font-size: var(--font-size-base);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition-base);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .whatsapp-option {
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        .whatsapp-option p {
+            color: var(--color-text-light);
+            margin-bottom: var(--spacing-md);
+        }
+
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            padding: var(--spacing-md) var(--spacing-xl);
+            background: #25D366;
+            color: var(--color-white);
+            border-radius: var(--radius-lg);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all var(--transition-base);
+        }
+
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: translateY(-2px);
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+            color: var(--color-white);
+            text-decoration: none;
+            font-weight: 500;
+            margin-bottom: var(--spacing-lg);
+            opacity: 0.9;
+            transition: opacity var(--transition-fast);
+        }
+
+        .back-link:hover {
+            opacity: 1;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-light));
+            color: var(--color-white);
+            padding: var(--spacing-lg);
+            border-radius: var(--radius-lg);
+            margin-top: var(--spacing-xl);
+        }
+
+        .highlight-box h4 {
+            font-size: var(--font-size-base);
+            margin-bottom: var(--spacing-sm);
+        }
+
+        .highlight-box p {
+            font-size: var(--font-size-sm);
+            opacity: 0.9;
+        }
+
+        .seasonal-notice {
+            background: var(--color-accent-light);
+            color: var(--color-text);
+            padding: var(--spacing-md);
+            border-radius: var(--radius-lg);
+            margin-top: var(--spacing-lg);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+        }
+
+        .seasonal-notice strong {
+            color: var(--color-accent-dark);
+        }
+
+        @media (max-width: 768px) {
+            .order-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .info-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .order-hero h1 {
+                font-size: var(--font-size-3xl);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none;">
+                    <span class="logo-text">W Farming</span>
+                </a>
+            </div>
+            <button class="mobile-menu-toggle" id="mobileMenuToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html#home" class="nav-link">Home</a></li>
+                <li><a href="index.html#about" class="nav-link">About</a></li>
+                <li><a href="index.html#produce" class="nav-link">Produce</a></li>
+                <li><a href="index.html#agrotourism" class="nav-link">Agrotourism</a></li>
+                <li><a href="index.html#gallery" class="nav-link">Gallery</a></li>
+                <li><a href="index.html#order" class="nav-link">Order</a></li>
+                <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="order-page">
+        <!-- Hero Section -->
+        <section class="order-hero">
+            <div class="container">
+                <a href="index.html#order" class="back-link">← Back to All Products</a>
+                <span class="badge">🥩 Grass-Fed & Ethical</span>
+                <h1>Order Halal Meat</h1>
+                <p>Premium grass-fed beef, goat, and lamb from our pastures. Ethically raised, halal slaughtered, and delivered fresh to your family.</p>
+            </div>
+        </section>
+
+        <!-- Order Content -->
+        <section class="order-content">
+            <div class="container">
+                <div class="order-grid">
+                    <!-- Product Details -->
+                    <div class="product-details">
+                        <h2>Available Meat Products</h2>
+
+                        <!-- Beef Category -->
+                        <div class="product-category">
+                            <h3>🐄 Grass-Fed Beef</h3>
+                            <ul class="product-list">
+                                <li>
+                                    <div</li> class="product-name">
+                                        Beef Tenderloin
+                                        <span>Premium cut, tender & lean</span>
+                                    </div>
+                                    <div class="product-price">RM 85/kg</div>
+                                </li>
+                                <li>
+                                    <div class="product-name">
+                                        Beef Ribeye
+                                        <span>Well-marbled, rich flavor</span>
+                                    </div>
+                                    <div class="product-price">RM 75/kg</div>
+                                </li>
+                                <li>
+                                    <div class="product-name">
+                                        Beef Chuck
+                                        <span>Perfect for stews & rendang</span>
+                                    </div>
+                                    <div class="product-price">RM 45/kg</div>
+                                </li>
+                                <li>
+                                    <div class="product-name">
+                                        Minced Beef
+                                        <span>Freshly ground, lean</span>
+                                    </div>
+                                    <div class="product-price">RM 40/kg</div>
+                                </li>
+                                <li>
+                                    <div class="product-name">
+                                        Beef Ribs
+                                        <span>Bone-in, great for BBQ</span>
+                                    </div>
+                                    <div class="product-price">RM 55/kg</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Goat Category -->
+                        <div class="product-category">
+                            <h3>🐐 Farm-Raised Goat</h3>
+                            <ul class="product-list">
+                                <li>
+                                    <div class="product-name">
+                                        Whole Goat
+                                        <span>Cleaned, cut to preference (8-12kg)</span>
+                                    </div>
+                                    <div class="product-price">RM 38/kg</div>
+                                </li>
+                                <li>
+                                    <div class="product-name">
+                                        Goat Leg
+                                        <span>Bone-in, perfect for roasting</span>
+                                    </div>
+                                    <div class="product-price">RM 42/kg</div>
+                                </li>
+                                <li>
+                                    <div class="product-name">
+                                        Goat Shoulder
+                                        <span>Ideal for curry & slow cooking</span>
+                                    </div>
+                                    <div class="product-price">RM 40/kg</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Lamb Category -->
+                        <div class="product-category">
+                            <h3>🐑 Premium Lamb</h3>
+                            <ul class="product-list">
+                                <li>
+                                    <div class="product-name">
+                                        Lamb Leg
+                                        <span>Bone-in, tender & flavorful</span>
+                                    </div>
+                                    <div class="product-price">RM 65/kg</div>
+                                </li>
+                                <li>
+                                    <div class="product-name">
+                                        Lamb Chops
+                                        <span>Frenched rack style</span>
+                                    </div>
+                                    <div class="product-price">RM 80/kg</div>
+                                </li>
+                                <li>
+                                    <div class="product-name">
+                                        Lamb Shoulder
+                                        <span>Perfect for slow roasting</span>
+                                    </div>
+                                    <div class="product-price">RM 55/kg</div>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="seasonal-notice">
+                            <span></span>📅</span>
+                            <div></div><strong>Seasonal Availability:</strong> Goat and lamb are available based on seasonal availability. Pre-order recommended for special occasions.</div>
+                        </div>
+
+                        <div class="info-cards">
+                            <div class="info-card">
+                                <div class="info-card-icon">✓</div>
+                                <h4>Halal Certified</h4>
+                                <p>Proper Islamic slaughter methods</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-icon">🌿</div>
+                                <h4>Grass-Fed</h4>
+                                <p>100% pasture-raised animals</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-icon">❄️</div>
+                                <h4>Fresh or Frozen</h4>
+                                <p>Choose your preference</p>
+                            </div>
+                            <div class="info-card">
+                                <div class="info-card-icon">📦</div>
+                                <h4>Min. Order</h4>
+                                <p>Minimum 2kg per order</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Form -->
+                    <div class="order-form-section">
+                        <h2>Place Your Order</h2>
+                        <p>Fill out the form below and we'll confirm your order via WhatsApp or phone call within 2 hours. For bulk orders or special occasions, contact us directly.</p>
+
+                        <form action="https://formsubmit.co/connectwfarming@gmail.com" method="POST">
+                            <input type="hidden" name="_subject" value="New Meat Order - W Farming">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_next" value="thank-you.html">
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="name">Full Name *</label>
+                                    <input type="text" id="name" name="name" required placeholder="Your full name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="phone">Phone Number *</label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="e.g., 012-345 6789">
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="your@email.com">
+                            </div>
+
+                            <div class="form-group">
+                                <label for="meat-type">Meat Type *</label>
+                                <select id="meat-type" name="meat_type" required>
+                                    <option value="">Select meat type</option>
+                                    <optgroup label="Beef">
+                                        <option value="beef-tenderloin">Beef Tenderloin - RM 85/kg</option>
+                                        <option value="beef-ribeye">Beef Ribeye - RM 75/kg</option>
+                                        <option value="beef-chuck">Beef Chuck - RM 45/kg</option>
+                                        <option value="minced-beef">Minced Beef - RM 40/kg</option>
+                                        <option value="beef-ribs">Beef Ribs - RM 55/kg</option>
+                                    </optgroup>
+                                    <optgroup label="Goat">
+                                        <option value="whole-goat">Whole Goat - RM 38/kg</option>
+                                        <option value="goat-leg">Goat Leg - RM 42/kg</option>
+                                        <option value="goat-shoulder">Goat Shoulder - RM 40/kg</option>
+                                    </optgroup>
+                                    <optgroup label="Lamb">
+                                        <option value="lamb-leg">Lamb Leg - RM 65/kg</option>
+                                        <option value="lamb-chops">Lamb Chops - RM 80/kg</option>
+                                        <option value="lamb-shoulder">Lamb Shoulder - RM 55/kg</option>
+                                    </optgroup>
+                                    <option value="mixed">Mixed Selection</option>
+                                </select>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="quantity">Quantity (kg) *</label>
+                                    <input type="number" id="quantity" name="quantity" min="2" step="0.5" required placeholder="Min. 2kg">
+                                </div>
+                                <div class="form-group">
+                                    <label for="delivery-date">Preferred Delivery Date *</label>
+                                    <input type="date" id="delivery-date" name="delivery_date" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="storage-preference">Storage Preference</label>
+                                <select id="storage-preference" name="storage_preference">
+                                    <option value="fresh">Fresh (same-day delivery)</option>
+                                    <option value="chilled">Chilled (1-3 days storage)</option>
+                                    <option value="frozen">Frozen (long-term storage)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="address">Delivery Address *</label>
+                                <textarea id="address" name="address" required placeholder="Full delivery address including postcode"></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="notes">Special Requests</label>
+                                <textarea id="notes" name="notes" placeholder="Any special requests? (e.g., specific cuts, bone-in/boneless, marination, occasion details)"></textarea>
+                            </div>
+
+                            <button type="submit" class="submit-btn">Submit Order</button>
+                        </form>
+
+                        <div class="whatsapp-option">
+                            <p>Prefer to order via WhatsApp?</p>
+                            <a href="https://wa.me/60123456789?text=Hi!%20I%20would%20like%20to%20order%20halal%20meat%20from%20W%20Farming." class="whatsapp-btn" target="_blank">
+                                💬 Order via WhatsApp
+                            </a>
+                        </div>
+
+                        <div class="highlight-box">
+                            <h4>🎉 Bulk Orders & Special Occasions</h4>
+                            <p>Planning for Hari Raya, weddings, or large gatherings? Contact us for special pricing on bulk orders. We can also arrange for whole animal slaughter (korban) during Eid ul-Adha.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-cta">
+                <h3>Ready to experience farm-fresh goodness?</h3>
+                <a href="index.html#order" class="footer-cta-btn">Back to Home</a>
+            </div>
+
+            <div class="footer-content">
+                <div class="footer-section footer-about">
+                    <div class="footer-logo">🌾</div>
+                    <h4>W Farming</h4>
+                    <p>
+                        From Our Land to Your Table — Sustainable, halal, and always fresh. Three generations of farming excellence.
+                    </p>
+                    <div class="footer-quick-contact">
+                        <a href="tel:+1234567890" class="footer-contact-btn">📱 Call</a>
+                        <a href="https://wa.me/60123456789?text=Hi!%20I%20would%20like%20to%20order%20from%20W%20Farming." target="_blank" class="footer-contact-btn">💬 WhatsApp</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html#home">Home</a></li>
+                        <li><a href="index.html#about">Our Story</a></li>
+                        <li><a href="index.html#produce">Fresh Produce</a></li>
+                        <li><a href="index.html#agrotourism">Farm Visits</a></li>
+                        <li><a href="index.html#contact">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Our Products</h4>
+                    <ul class="footer-links">
+                        <li><a href="order-fish.html">Fresh Fish</a></li>
+                        <li><a href="order-chicken.html">Free-Range Chicken</a></li>
+                        <li><a href="order-meat.html">Halal Meat</a></li>
+                        <li><a href="book-visit.html">Farm Experiences</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h4>Follow Our Journey</h4>
+                    <div class="social-links">
+                        <a href="https://facebook.com" class="social-link" title="Facebook" target="_blank">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="https://instagram.com" class="social-link" title="Instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com" class="social-link" title="YouTube" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://twitter.com" class="social-link" title="X" target="_blank">
+                            <i class="fab fa-x-twitter"></i>
+                        </a>
+                    </div>
+                    <p class="footer-social-text">
+                        Stay updated with farm news & seasonal offers
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-divider"></div>
+
+            <div class="footer-bottom">
+                <div class="footer-legal">
+                    <p>
+                        &copy; 2025 W Farming. All rights reserved. | 
+                        <a href="#">Privacy Policy</a> | 
+                        <a href="#">Terms & Conditions</a>
+                    </p>
+                </div>
+                <div class="footer-badges">
+                    <span class="badge-small">✓ Halal</span>
+                    <span class="badge-small">✓ Organic</span>
+                    <span class="badge-small">✓ Local</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Set minimum date to today for delivery date picker
+        document.getElementById('delivery-date').min = new Date().toISOString().split('T')[0];
+    </script>
+</body>
+</html>
